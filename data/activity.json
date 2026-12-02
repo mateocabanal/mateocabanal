@@ -1,0 +1,26 @@
+{
+  "public_originals": 20,
+  "recent_pushes": [
+    {
+      "language": "HTML",
+      "name": "dads-website",
+      "pushed_at": "2026-11-25T06:26:38Z",
+      "url": "https://github.com/mateocabanal/dads-website"
+    },
+    {
+      "language": "Rust",
+      "name": "logan",
+      "pushed_at": "2026-09-24T14:21:21Z",
+      "url": "https://github.com/mateocabanal/logan"
+    },
+    {
+      "language": "TypeScript",
+      "name": "midnight-engine",
+      "pushed_at": "2026-09-08T23:22:37Z",
+      "url": "https://github.com/mateocabanal/midnight-engine"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Public owned repositories; forks and profile repository excluded.",
+  "username": "mateocabanal"
+}

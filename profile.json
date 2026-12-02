@@ -1,0 +1,87 @@
+{
+  "username": "mateocabanal",
+  "display_timezone": "America/Los_Angeles",
+  "projects": [
+    {
+      "slug": "logan",
+      "title": "Logan",
+      "summary": [
+        "Hardware-aware local LLM compiler and runtime.",
+        "Rust + Metal, with disk-streamed MoE experts."
+      ],
+      "mobile_summary": [
+        "Local LLM compiler/runtime.",
+        "Hardware-aware execution.",
+        "Disk-streamed MoE experts."
+      ],
+      "tags": ["Rust", "Metal", "MoE"],
+      "url": "https://github.com/mateocabanal/logan",
+      "source_urls": [
+        "https://github.com/mateocabanal/logan/blob/main/README.md",
+        "https://github.com/mateocabanal/logan/blob/main/Cargo.toml",
+        "https://github.com/mateocabanal/logan/blob/main/logan-metal/src/lib.rs"
+      ]
+    },
+    {
+      "slug": "riscvm",
+      "title": "RISCVM",
+      "summary": [
+        "RV64GC userspace emulator written in Rust.",
+        "ELF loading, decoding, and Linux syscall emulation."
+      ],
+      "mobile_summary": [
+        "RV64GC userspace emulator.",
+        "ELF loading and decoding.",
+        "Linux syscall emulation."
+      ],
+      "tags": ["Rust", "RISC-V", "ELF"],
+      "url": "https://github.com/mateocabanal/riscvm",
+      "source_urls": [
+        "https://github.com/mateocabanal/riscvm/blob/main/README.md",
+        "https://github.com/mateocabanal/riscvm/blob/main/riscvm-runner/src/main.rs",
+        "https://github.com/mateocabanal/riscvm/blob/main/riscvm-core/src/cpu.rs",
+        "https://github.com/mateocabanal/riscvm/blob/main/riscvm-core/src/syscalls.rs"
+      ]
+    },
+    {
+      "slug": "tinyhttp",
+      "title": "tinyhttp",
+      "summary": [
+        "A compact HTTP framework written in Rust.",
+        "Procedural-macro routing and gzip responses."
+      ],
+      "mobile_summary": [
+        "Compact Rust HTTP framework.",
+        "Procedural-macro routing.",
+        "Gzip response compression."
+      ],
+      "tags": ["Rust", "HTTP", "Proc macros"],
+      "url": "https://github.com/mateocabanal/tinyhttp",
+      "source_urls": [
+        "https://github.com/mateocabanal/tinyhttp/blob/main/tinyhttp-codegen/src/lib.rs",
+        "https://github.com/mateocabanal/tinyhttp/blob/main/tinyhttp-internal/src/http.rs",
+        "https://github.com/mateocabanal/tinyhttp/blob/main/tinyhttp-internal/Cargo.toml"
+      ]
+    },
+    {
+      "slug": "bjit",
+      "title": "BJIT",
+      "summary": [
+        "Brainfuck-to-ARM64 compiler written in C.",
+        "Execute generated code or emit an ELF binary."
+      ],
+      "mobile_summary": [
+        "Brainfuck-to-ARM64 compiler.",
+        "Execute native code.",
+        "Emit ELF binaries."
+      ],
+      "tags": ["C", "ARM64", "Code generation"],
+      "url": "https://github.com/mateocabanal/bjit",
+      "source_urls": [
+        "https://github.com/mateocabanal/bjit/blob/main/README.md",
+        "https://github.com/mateocabanal/bjit/blob/main/src/main.c",
+        "https://github.com/mateocabanal/bjit/blob/main/src/microasm.c"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+name: Refresh public activity
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'
+  push:
+    branches: [main]
+    paths:
+      - profile.json
+      - README.template.md
+      - scripts/**
+      - tests/**
+      - requirements.txt
+      - font/**
+      - fonts/**
+      - .github/workflows/refresh-activity.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-activity
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'mateocabanal/mateocabanal' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the profile
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install the renderer dependency
+        run: python -m pip install --disable-pip-version-check 'fonttools==4.61.1'
+
+      - name: Check activity data boundaries
+        run: python -m unittest discover -s tests -p 'test_refresh_activity.py' -v
+
+      - name: Record locked header hashes
+        run: python scripts/validate_profile.py --save-header-hashes "$RUNNER_TEMP/profile-headers.json"
+
+      - name: Refresh public repository data
+        run: python scripts/refresh_activity.py --username mateocabanal --output data/activity.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Render the profile
+        run: python scripts/render_profile.py
+
+      - name: Validate generated assets and locked headers
+        run: python scripts/validate_profile.py --check-header-hashes "$RUNNER_TEMP/profile-headers.json"
+
+      - name: Commit changed generated output
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess
+
+          tracked = subprocess.check_output(
+              ['git', 'ls-files', '-z', '--', 'assets']).decode().split('\0')
+          paths = set(tracked) | {str(p) for p in Path('assets').rglob('*.svg')}
+          generated = sorted(p for p in paths if p and Path(p).suffix == '.svg'
+                             and not Path(p).name.startswith('header'))
+          subprocess.run(['git', 'add', '--', 'README.md', 'data/activity.json', *generated], check=True)
+          result = subprocess.run(['git', 'diff', '--cached', '--quiet'])
+          if result.returncode == 0:
+              print('No generated content changed; no commit needed.')
+              raise SystemExit(0)
+          if result.returncode != 1:
+              raise RuntimeError('Could not inspect staged changes')
+          subprocess.run(['git', 'config', 'user.name', 'github-actions[bot]'], check=True)
+          subprocess.run(['git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
+          subprocess.run(['git', 'commit', '-m', 'chore: refresh public profile activity'], check=True)
+          subprocess.run(['git', 'push', 'origin', 'HEAD:main'], check=True)
+          PY

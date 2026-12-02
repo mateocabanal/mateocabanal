@@ -1,0 +1,11 @@
+{
+  "tag_name": "v3.5.1",
+  "html_url": "https://github.com/ryanoasis/nerd-fonts/releases/tag/v3.5.1",
+  "published_at": "2026-08-21T15:21:46Z",
+  "asset": {
+    "name": "JetBrainsMono.tar.xz",
+    "browser_download_url": "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.tar.xz",
+    "size": 7284244,
+    "digest": "sha256:04d5e8f903693f9dd13e16f867e994834e681eb3c72c0d337a770dcda09010cf"
+  }
+}
