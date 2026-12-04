@@ -11,12 +11,12 @@ ROOT = Path(__file__).resolve().parents[1]
 ICONS = {"logan": "\uf2db", "riscvm": "\uf109", "tinyhttp": "\uf121", "bjit": "\uf120"}
 CATEGORIES = {"logan": "LOCAL INFERENCE", "riscvm": "RISC-V EMULATION", "tinyhttp": "NETWORKING", "bjit": "CODE GENERATION"}
 
-def picture(stem, alt):
+def picture(stem, alt, width="100%"):
     return f'''<picture>
   <source media="(max-width: 520px) and (prefers-color-scheme: dark)" srcset="./assets/{stem}-dark-mobile.svg">
   <source media="(max-width: 520px)" srcset="./assets/{stem}-light-mobile.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/{stem}-dark.svg">
-  <img src="./assets/{stem}-light.svg" width="100%" alt="{escape(alt, quote=True)}">
+  <img src="./assets/{stem}-light.svg" width="{width}" alt="{escape(alt, quote=True)}">
 </picture>'''
 
 def project_card(project, theme, mobile=False):
@@ -128,7 +128,7 @@ def render():
     activity_alt = f'{activity["public_originals"]} owned public repos, forks and this profile excluded. Latest public pushes, in {timezone_name}: ' + "; ".join(p["name"]+" ("+push_date(p["pushed_at"],timezone_name)+")" for p in activity["recent_pushes"])
     links = " · ".join(f'[{p["name"]}]({p["url"]})' for p in activity["recent_pushes"])
     blocks = {
-        "HEADER": picture("header", "Mateo — CS student. Rust, C and C++. Systems programming and local AI. Linux and macOS. Neovim."),
+        "HEADER": picture("header", "Mateo — CS student. Rust, C and C++. Systems programming and local AI. Linux and macOS. Neovim.", width=500),
         "PROJECT_CARDS": "\n\n".join(cards),
         "ACTIVITY": picture("activity",activity_alt) + ("\n\nLatest pushes: " + links + "." if links else ""),
         "SIGNATURE": picture("signature","4d 61 74 65 6f — Mateo, in UTF-8 bytes."),
