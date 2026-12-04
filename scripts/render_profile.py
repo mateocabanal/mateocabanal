@@ -129,7 +129,7 @@ def render():
     activity_alt = f'{activity["public_originals"]} owned public repos, forks and this profile excluded. Latest public pushes, in {timezone_name}: ' + "; ".join(p["name"]+" ("+push_date(p["pushed_at"],timezone_name)+")" for p in activity["recent_pushes"])
     links = " · ".join(f'[{p["name"]}]({p["url"]})' for p in activity["recent_pushes"])
     blocks = {
-        "HEADER": picture("header", "Mateo — CS student. Rust, C and C++. Systems programming and local AI. Linux and macOS. Neovim.", width=None),
+        "HEADER": picture("header", "Mateo — CS student. Rust, C and C++. Systems programming and local AI. Linux and macOS. Neovim.", width="100%"),
         "PROJECT_CARDS": "\n\n".join(cards),
         "ACTIVITY": picture("activity",activity_alt) + ("\n\nLatest pushes: " + links + "." if links else ""),
         "SIGNATURE": picture("signature","4d 61 74 65 6f — Mateo, in UTF-8 bytes."),
