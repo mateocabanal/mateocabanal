@@ -136,7 +136,7 @@ def render():
     template = (ROOT/"README.template.md").read_text()
     for key, value in blocks.items():
         marker = "{{" + key + "}}"
-        if key in ("ACTIVITY", "SIGNATURE") and marker not in template:
+        if key in ("PROJECT_CARDS", "ACTIVITY", "SIGNATURE") and marker not in template:
             continue
         if template.count(marker) != 1:
             raise ValueError(f"Expected exactly one {marker} in README.template.md")
