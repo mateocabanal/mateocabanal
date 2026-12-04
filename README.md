@@ -8,7 +8,6 @@
 I'm Mateo, a computer science student focused on systems programming and local AI.
 My projects explore inference runtimes, emulation, compilers, and network software.
 
-[work](#selected-work) · [activity](#public-activity) · [notes](#engineering-notes)
 
 ## Selected work
 
@@ -55,60 +54,3 @@ My projects explore inference runtimes, emulation, compilers, and network softwa
 </picture>
 </a>
 </p>
-
-## Public activity
-
-Owned public repositories, including archived ones; forks and this profile excluded.
-Recent pushes omit archived or disabled repositories. Dates use Pacific time.
-
-<picture>
-  <source media="(max-width: 520px) and (prefers-color-scheme: dark)" srcset="./assets/activity-dark-mobile.svg">
-  <source media="(max-width: 520px)" srcset="./assets/activity-light-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg">
-  <img src="./assets/activity-light.svg" width="100%" alt="20 owned public repos, forks and this profile excluded. Latest public pushes, in America/Los_Angeles: dads-website (2026-11-24); logan (2026-09-24); midnight-engine (2026-09-08)">
-</picture>
-
-Latest pushes: [dads-website](https://github.com/mateocabanal/dads-website) · [logan](https://github.com/mateocabanal/logan) · [midnight-engine](https://github.com/mateocabanal/midnight-engine).
-
-## Engineering notes
-
-<details>
-<summary>How I evaluate performance changes</summary>
-
-In Logan, performance work is tracked with explicit hypotheses, named A/B
-baselines, and correctness gates. The experiment ledger records kept, rejected,
-and inconclusive results so failed ideas remain useful evidence.
-
-[Read the experiment ledger →](https://github.com/mateocabanal/logan/blob/main/EXPERIMENTS.md)
-
-</details>
-
-<details>
-<summary>From an ELF file to an execution loop</summary>
-
-RISCVM connects ELF loading to an interpreted RV64GC execution loop and a Linux
-syscall layer. It targets userspace programs; dynamic linking and multithreading
-are listed as unfinished.
-
-[Explore the CPU implementation →](https://github.com/mateocabanal/riscvm/blob/main/riscvm-core/src/cpu.rs)
-· [Project scope](https://github.com/mateocabanal/riscvm/blob/main/README.md)
-
-</details>
-
-<details>
-<summary>From source code to ARM64</summary>
-
-BJIT compiles Brainfuck operations into ARM64 instructions. It can execute the
-generated code directly or package it as an ELF executable, making instruction
-encoding and executable layout part of the same experiment.
-
-[Explore the instruction and ELF emitter →](https://github.com/mateocabanal/bjit/blob/main/src/microasm.c)
-
-</details>
-
-<picture>
-  <source media="(max-width: 520px) and (prefers-color-scheme: dark)" srcset="./assets/signature-dark-mobile.svg">
-  <source media="(max-width: 520px)" srcset="./assets/signature-light-mobile.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/signature-dark.svg">
-  <img src="./assets/signature-light.svg" width="100%" alt="4d 61 74 65 6f — Mateo, in UTF-8 bytes.">
-</picture>
