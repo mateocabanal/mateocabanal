@@ -43,9 +43,10 @@ class Canvas:
     def color(self, value):
         return self.p.get(value, value)
 
-    def rect(self, x, y, width, height, fill, radius=0, stroke=None, opacity=1):
+    def rect(self, x, y, width, height, fill, radius=0, stroke=None, opacity=1, fill_opacity=None):
         line = f' stroke="{self.color(stroke)}"' if stroke else ""
-        self.body.append(f'<rect x="{number(x)}" y="{number(y)}" width="{number(width)}" height="{number(height)}" rx="{number(radius)}" fill="{self.color(fill)}" opacity="{number(opacity)}"{line}/>')
+        fill_alpha = f' fill-opacity="{number(fill_opacity)}"' if fill_opacity is not None else ""
+        self.body.append(f'<rect x="{number(x)}" y="{number(y)}" width="{number(width)}" height="{number(height)}" rx="{number(radius)}" fill="{self.color(fill)}"{fill_alpha} opacity="{number(opacity)}"{line}/>')
 
     def path(self, data, stroke, width=1, opacity=1):
         self.body.append(f'<path d="{data}" fill="none" stroke="{self.color(stroke)}" stroke-width="{number(width)}" opacity="{number(opacity)}"/>')
@@ -66,8 +67,8 @@ class Canvas:
         scale = size / UPM
         self.body.append(f'<g aria-label="{escape(label or value, quote=True)}" fill="{self.color(color)}" transform="translate({number(x)} {number(y)}) scale({number(scale)} {number(-scale)})">' + "".join(uses) + '</g>')
 
-    def frame(self):
-        self.rect(.5, .5, self.width-1, self.height-1, "panel", radius=12, stroke="line")
+    def frame(self, fill_opacity=None):
+        self.rect(.5, .5, self.width-1, self.height-1, "panel", radius=12, stroke="line", fill_opacity=fill_opacity)
 
     def finish(self):
         definitions = []

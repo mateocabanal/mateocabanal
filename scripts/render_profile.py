@@ -22,7 +22,7 @@ def picture(stem, alt):
 def project_card(project, theme, mobile=False):
     w, h = (400, 202) if mobile else (800, 178)
     c = Canvas(w, h, theme, project["title"], " ".join(project["summary"]))
-    c.frame()
+    c.frame(fill_opacity=0.12)
     x = 23 if mobile else 30
     c.text(ICONS.get(project["slug"], "\uf121"), x, 40 if mobile else 46, 22 if mobile else 25, "iris")
     c.text(project["title"], x+34 if mobile else x+41, 40 if mobile else 47, 25 if mobile else 30)

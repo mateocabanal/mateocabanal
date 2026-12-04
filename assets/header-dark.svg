@@ -59,8 +59,8 @@
       .enter,.mark-enter,.palette,.cursor { animation:none !important; }
     }
     </style>
-<rect x=".5" y=".5" width="799" height="379" rx="14" fill="#191724" stroke="#403d52"/>
-<rect x="1" y="1" width="798" height="40" fill="#1f1d2e" clip-path="url(#frame)"/>
+<rect x=".5" y=".5" width="799" height="379" rx="14" fill="#191724" fill-opacity="0.12" stroke="#403d52"/>
+<rect x="1" y="1" width="798" height="40" fill="#1f1d2e" fill-opacity="0.35" clip-path="url(#frame)"/>
 <path d="M1 41H799" stroke="#403d52"/>
 <circle cx="24" cy="21" r="3.5" fill="#ebbcba" opacity=".85"/>
 <circle cx="39" cy="21" r="3.5" fill="#f6c177" opacity=".85"/>
