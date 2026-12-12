@@ -2,16 +2,16 @@
   "public_originals": 21,
   "recent_pushes": [
     {
+      "language": "JavaScript",
+      "name": "personal-site",
+      "pushed_at": "2026-12-12T02:21:24Z",
+      "url": "https://github.com/mateocabanal/personal-site"
+    },
+    {
       "language": "HTML",
       "name": "dads-website",
       "pushed_at": "2026-12-11T01:01:30Z",
       "url": "https://github.com/mateocabanal/dads-website"
-    },
-    {
-      "language": null,
-      "name": "personal-site",
-      "pushed_at": "2026-12-10T23:56:58Z",
-      "url": "https://github.com/mateocabanal/personal-site"
     },
     {
       "language": "Rust",
